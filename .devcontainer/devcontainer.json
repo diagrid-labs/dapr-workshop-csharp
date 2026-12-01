@@ -6,7 +6,7 @@
 	"features": {
 		"ghcr.io/devcontainers/features/docker-in-docker:2": {},
 		"ghcr.io/devcontainers/features/python:1": {},
-		"ghcr.io/dapr/cli/dapr-cli:0": {}
+		"ghcr.io/dapr/cli/dapr-cli:0": { "version": "1.19.1" }
 	},
 
 	// Use 'forwardPorts' to make a list of ports inside the container available locally.
