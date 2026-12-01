@@ -398,3 +398,6 @@ FodyWeavers.xsd
 *.sln.iml
 
 .DS_Store
+
+# CI: shared scripts checked out by the reusable workflows
+.ci-shared/
