@@ -29,6 +29,8 @@ The challenge instructions live in [Diagrid's Dapr Workshop](https://github.com/
 
 The starting points are incomplete on purpose, so they don't compile until you finish the challenges. In `start-here/` none of the projects build yet. In `workflow-workshop/` the four services build, and `PizzaWorkflow` builds once you complete the Dapr Workflow challenge. [dapr-workshop-solutions](https://github.com/diagrid-labs/dapr-workshop-solutions) has the finished code, built on the same package versions as this repo.
 
+To inspect your running apps and workflows, use the [Dapr Dev Dashboard](https://github.com/diagrid-labs/dapr-workshop/blob/main/docs/challenge-1/dotnet.md#run-the-application).
+
 ## Project structure
 
 - `start-here/` — Starting-point solution for the core Dapr APIs challenges. Contains the `DaprWorkshop.sln` with the `PizzaStorefront`, `PizzaOrder`, `PizzaKitchen`, `PizzaDelivery`, and `PizzaWorkflow` projects, plus an `Endpoints.http` file and shared `resources/`.
