@@ -1,12 +1,31 @@
-# To get started with Dependabot version updates, you'll need to specify which
-# package ecosystems to update and where the package manifests are located.
-# Please see the documentation for more information:
-# https://docs.github.com/github/administering-a-repository/configuration-options-for-dependency-updates
-# https://containers.dev/guide/dependabot
-
 version: 2
 updates:
- - package-ecosystem: "devcontainers"
-   directory: "/"
-   schedule:
-     interval: weekly
+  - package-ecosystem: nuget
+    # The repo uses central package management: the versions are in the root
+    # Directory.Packages.props, which both solutions pick up. Each solution folder is listed.
+    # There is no Aspire AppHost.
+    directories:
+      - "/start-here"
+      - "/workflow-workshop"
+    schedule:
+      interval: weekly
+    groups:
+      dapr:
+        patterns:
+          - "Dapr.*"
+    ignore:
+      # The projects target net10.0. The next majors of these packages need net11.0, so they
+      # stay on 10.x until the repo moves to .NET 11.
+      - dependency-name: "Microsoft.AspNetCore.*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "Microsoft.Extensions.*"
+        update-types: ["version-update:semver-major"]
+      # Swashbuckle 11 needs Microsoft.OpenApi 3.x, which conflicts with the 2.x that
+      # Microsoft.AspNetCore.OpenApi 10.x needs. It stays on 10.x with the .NET 10 packages.
+      - dependency-name: "Swashbuckle.AspNetCore"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly

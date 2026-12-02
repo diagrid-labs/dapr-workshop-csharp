@@ -1,4 +1,4 @@
-using Dapr.Client;
+using Dapr.Workflow;
 using Microsoft.AspNetCore.Mvc;
 using PizzaWorkflow.Models;
 using PizzaWorkflow.Workflows;
@@ -9,12 +9,12 @@ namespace PizzaWorkflow.Controllers;
 [Route("[controller]")]
 public class WorkflowController : ControllerBase
 {
-    private readonly DaprClient _daprClient;
+    private readonly DaprWorkflowClient _workflowClient;
     private readonly ILogger<WorkflowController> _logger;
 
-    public WorkflowController(DaprClient daprClient, ILogger<WorkflowController> logger)
+    public WorkflowController(DaprWorkflowClient workflowClient, ILogger<WorkflowController> logger)
     {
-        _daprClient = daprClient;
+        _workflowClient = workflowClient;
         _logger = logger;
     }
 

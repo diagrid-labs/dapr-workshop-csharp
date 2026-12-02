@@ -1,0 +1,36 @@
+# Calls the shared reusable workflows in diagrid-labs/.github (see ci/README.md there).
+# There are no tests: the code in this repo is incomplete on purpose, and the tests live in
+# dapr-workshop-solutions. There is no smoke job either, and CI must not need a secret.
+#
+# The build targets are the projects that compile as shipped. None of the start-here projects
+# do, and PizzaWorkflow in workflow-workshop only compiles once the Dapr Workflow challenge is
+# done. dapr-workshop-solutions builds the finished PizzaWorkflow on the same package versions.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "17 6 * * 1" # Mondays 06:17 UTC
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    uses: diagrid-labs/.github/.github/workflows/dotnet-build-test.yml@v1
+    with:
+      build-targets: |
+        workflow-workshop/PizzaOrder/PizzaOrder.csproj
+        workflow-workshop/PizzaStorefront/PizzaStorefront.csproj
+        workflow-workshop/PizzaKitchen/PizzaKitchen.csproj
+        workflow-workshop/PizzaDelivery/PizzaDelivery.csproj
+
+  notify:
+    needs: [build]
+    if: failure() && github.event_name == 'schedule'
+    permissions:
+      issues: write
+    uses: diagrid-labs/.github/.github/workflows/notify-scheduled-failure.yml@v1
